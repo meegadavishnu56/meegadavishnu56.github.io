@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishnu Vardhan Reddy — CS Student / Data & ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEF1F6;
+    --paper-line: #D7DEE9;
+    --ink: #17202E;
+    --ink-soft: #4B5568;
+    --amber: #E89A2C;
+    --amber-deep: #C77E17;
+    --teal: #1F9E90;
+    --card-bg: #FFFFFF;
+    --card-border: #DBE2EC;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 32px,
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px) 0 0/32px 100%,
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--amber); color:#17202E;}
+
+  :focus-visible{
+    outline:2px solid var(--amber-deep);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(6px);
+    background:rgba(238,241,246,0.85);
+    border-bottom:1px solid var(--paper-line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--amber-deep);}
+  .navlinks{display:flex; gap:22px; font-family:var(--mono); font-size:13px;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  .navlinks a:hover{color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:72px 0 56px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--teal);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:18px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(31,158,144,0.5);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,158,144,0.45);}
+    70%{box-shadow:0 0 0 8px rgba(31,158,144,0);}
+    100%{box-shadow:0 0 0 0 rgba(31,158,144,0);}
+  }
+
+  h1.name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 56px);
+    line-height:1.05;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(17px, 2.4vw, 21px);
+    color:var(--ink-soft);
+    margin:0 0 28px;
+  }
+  .role strong{color:var(--amber-deep); font-weight:600;}
+
+  .terminal{
+    font-family:var(--mono);
+    font-size:14px;
+    background:var(--ink);
+    color:#DCE3EE;
+    border-radius:var(--radius);
+    padding:18px 20px;
+    max-width:640px;
+    box-shadow:0 6px 24px rgba(23,32,46,0.15);
+  }
+  .terminal .line1{color:#8FA3BF;}
+  .terminal .prompt{color:var(--amber);}
+  .terminal .cursor{
+    display:inline-block; width:8px; height:15px;
+    background:var(--amber); margin-left:2px; vertical-align:middle;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-links{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    text-decoration:none;
+    padding:9px 16px;
+    border-radius:6px;
+    border:1px solid var(--card-border);
+    background:var(--card-bg);
+    color:var(--ink);
+    transition:transform .15s, border-color .15s;
+  }
+  .btn:hover{border-color:var(--amber-deep); transform:translateY(-1px);}
+  .btn.primary{
+    background:var(--ink); color:#EEF1F6; border-color:var(--ink);
+  }
+  .btn.primary:hover{background:var(--amber-deep); border-color:var(--amber-deep); color:#17202E;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:56px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:10px;
+  }
+  .section-head .tag{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+  }
+  .section-head h2{
+    font-family:var(--display); font-size:24px; margin:0; font-weight:600;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px;}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--ink-soft); margin:0 0 14px;}
+  .fieldset{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .fieldset dt{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--ink-soft); margin-top:12px;
+  }
+  .fieldset dt:first-child{margin-top:0;}
+  .fieldset dd{margin:2px 0 0; font-size:14.5px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-rows{display:flex; flex-direction:column; gap:14px;}
+  .skill-row{
+    display:grid; grid-template-columns:130px 1fr;
+    align-items:center; gap:16px;
+    font-family:var(--mono); font-size:12.5px;
+  }
+  @media(max-width:600px){.skill-row{grid-template-columns:1fr;}}
+  .skill-row .label{color:var(--ink-soft);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+    padding:6px 13px;
+    font-size:13px;
+    font-family:var(--body);
+  }
+  .chip.active{border-color:var(--amber-deep); color:var(--amber-deep); font-weight:600;}
+  .chip.queued{border-style:dashed; color:var(--ink-soft);}
+
+  /* ---------- MODEL CARDS (projects) ---------- */
+  .cards{display:flex; flex-direction:column; gap:18px;}
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    transition:box-shadow .18s, transform .18s;
+  }
+  .card:hover{box-shadow:0 10px 28px rgba(23,32,46,0.08); transform:translateY(-2px);}
+  .card-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:12px; margin-bottom:6px; flex-wrap:wrap;
+  }
+  .card-top h3{
+    font-family:var(--display); font-size:19px; margin:0; font-weight:600;
+  }
+  .status{
+    font-family:var(--mono); font-size:11px;
+    padding:4px 10px; border-radius:20px; white-space:nowrap;
+    display:flex; align-items:center; gap:6px;
+  }
+  .status.shipped{background:rgba(31,158,144,0.12); color:var(--teal);}
+  .status.training{background:rgba(232,154,44,0.14); color:var(--amber-deep);}
+  .status .mini-dot{width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .status.training .mini-dot{animation:pulse 1.6s infinite;}
+
+  .card p.desc{color:var(--ink-soft); margin:6px 0 14px; font-size:14.5px;}
+  .meta{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+    font-family:var(--mono); font-size:12px;
+  }
+  @media(max-width:600px){.meta{grid-template-columns:1fr;}}
+  .meta div span.k{display:block; color:var(--ink-soft); text-transform:uppercase; font-size:10.5px; letter-spacing:.05em; margin-bottom:3px;}
+
+  /* ---------- CERTS / ACTIVITIES ---------- */
+  .list-simple{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .list-simple li{
+    display:flex; justify-content:space-between; gap:16px;
+    border-bottom:1px dashed var(--paper-line);
+    padding-bottom:12px;
+    font-size:14.5px;
+  }
+  .list-simple li:last-child{border-bottom:none;}
+  .list-simple .note{font-family:var(--mono); font-size:12px; color:var(--ink-soft); white-space:nowrap;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--ink);
+    color:#EEF1F6;
+    border-radius:var(--radius);
+    padding:36px 32px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+    flex-wrap:wrap;
+  }
+  .contact-box h2{font-family:var(--display); margin:0 0 6px; font-size:24px;}
+  .contact-box p{margin:0; color:#A9B4C4; font-family:var(--mono); font-size:13px;}
+  .contact-box .btn.primary{background:var(--amber); border-color:var(--amber); color:#17202E;}
+  .contact-box .btn.primary:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+
+  footer{
+    text-align:center; padding:32px 24px 48px;
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">meegada<span>.</span>vishnu</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> currently training — sem 4, VIT-AP University</div>
+    <h1 class="name">Meegada Vishnu Vardhan Reddy</h1>
+    <p class="role">CS sophomore building toward <strong>Data / ML / AI</strong> internships</p>
+
+    <div class="terminal">
+      <div class="line1">$ whoami</div>
+      <div><span class="prompt">&gt;</span> Python, SQL, Java, C — deep learning in progress, ML queued for next semester<span class="cursor"></span></div>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:meegadavishnu56@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/meegadavishnu56" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/meegada-vishnu-vardhan-reddy-2a77a6426/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Computer Science student at VIT-AP University, currently in my fourth semester, working through Deep Learning coursework and gearing up to take on Machine Learning next. I like building things end to end — from a campus startup's data model to a soft-computing simulation to wiring up an Arduino queue system.</p>
+        <p>Outside coursework, I co-lead the photography wing of the university's filmmaking club, and I've competed in Postathon, VIT-AP's campus hackathon.</p>
+      </div>
+      <dl class="fieldset">
+        <dt>Institution</dt>
+        <dd>VIT-AP University, Amaravathi</dd>
+        <dt>Standing</dt>
+        <dd>Sophomore — 4th semester</dd>
+        <dt>CGPA</dt>
+        <dd>8.1</dd>
+        <dt>Expected graduation</dt>
+        <dd>2028</dd>
+        <dt>Based in</dt>
+        <dd>Kadapa / Hyderabad</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">02</span><h2>Skills</h2></div>
+    <div class="skill-rows">
+      <div class="skill-row">
+        <span class="label">languages</span>
+        <div class="chips">
+          <span class="chip active">Python</span>
+          <span class="chip active">SQL</span>
+          <span class="chip active">Java</span>
+          <span class="chip active">C</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="label">in training</span>
+        <div class="chips">
+          <span class="chip active">Deep Learning</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="label">queued</span>
+        <div class="chips">
+          <span class="chip queued">Machine Learning — next semester</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">03</span><h2>Projects</h2></div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <h3>SkillSync</h3>
+          <span class="status shipped"><span class="mini-dot"></span>shipped</span>
+        </div>
+        <p class="desc">A campus gig marketplace connecting students who need quick help with students who can offer it — built across the Entrepreneurship and Software Engineering courses, including a full investor-style pitch deck.</p>
+        <div class="meta">
+          <div><span class="k">Stack</span>React, Firebase</div>
+          <div><span class="k">Type</span>Startup / coursework</div>
+          <div><span class="k">Team</span>3 members</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Deep Learning Project</h3>
+          <span class="status training"><span class="mini-dot"></span>in progress</span>
+        </div>
+        <p class="desc">A project built alongside current Deep Learning coursework, applying what's being learned in class as the semester progresses.</p>
+        <div class="meta">
+          <div><span class="k">Domain</span>Deep Learning</div>
+          <div><span class="k">Status</span>Active build</div>
+          <div><span class="k">Context</span>Coursework</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Green Field</h3>
+          <span class="status shipped"><span class="mini-dot"></span>shipped</span>
+        </div>
+        <p class="desc">A soft computing project applying fuzzy logic and related soft-computing concepts to a practical problem.</p>
+        <div class="meta">
+          <div><span class="k">Domain</span>Soft Computing</div>
+          <div><span class="k">Type</span>Coursework project</div>
+          <div><span class="k">Status</span>Completed</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Queue Tracker</h3>
+          <span class="status shipped"><span class="mini-dot"></span>shipped</span>
+        </div>
+        <p class="desc">An Arduino-based system for tracking queues — a hands-on hardware build outside the usual coursework.</p>
+        <div class="meta">
+          <div><span class="k">Stack</span>Arduino</div>
+          <div><span class="k">Type</span>Hardware build</div>
+          <div><span class="k">Status</span>Completed</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">04</span><h2>Certifications & Activities</h2></div>
+    <ul class="list-simple">
+      <li><span>Data Labeling Job Simulation</span><span class="note">Forage</span></li>
+      <li><span>Controller Job Simulation</span><span class="note">Goldman Sachs (Forage)</span></li>
+      <li><span>More certifications in progress</span><span class="note">adding soon</span></li>
+      <li><span>Co-lead, Photography — Filmmaking Club</span><span class="note">VIT-AP</span></li>
+      <li><span>Participant — Postathon Hackathon</span><span class="note">VIT-AP</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk</h2>
+        <p>meegadavishnu56@gmail.com &nbsp;·&nbsp; +91 73960 45526</p>
+      </div>
+      <a class="btn primary" href="mailto:meegadavishnu56@gmail.com">Email me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by Vishnu Vardhan Reddy — updated as new certifications and projects ship.
+</footer>
+
+</body>
+</html>
